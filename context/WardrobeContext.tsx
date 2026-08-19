@@ -122,7 +122,7 @@ export function WardrobeProvider({ children }: { children: React.ReactNode }) {
     <WardrobeContext.Provider value={value}>
       {children}
       <Snackbar open={Boolean(snack)} autoHideDuration={2600} onClose={() => setSnack("")} anchorOrigin={{ vertical: "bottom", horizontal: "center" }}>
-        <Alert severity="success" variant="filled" onClose={() => setSnack("")} sx={{ borderRadius: 3, bgcolor: "#745e61", color: "#fff" }}>{snack}</Alert>
+        <Alert severity="success" variant="filled" onClose={() => setSnack("")} sx={{ borderRadius: 3, bgcolor: "#6f8a78", color: "#fff" }}>{snack}</Alert>
       </Snackbar>
     </WardrobeContext.Provider>
   );

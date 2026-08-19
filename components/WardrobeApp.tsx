@@ -14,28 +14,29 @@ import TagsPage from "@/components/TagsPage";
 const theme = createTheme({
   palette: {
     mode: "light",
-    primary: { main: "#f0aed2", dark: "#815369", contrastText: "#fff" },
-    secondary: { main: "#c4a5b1" },
-    background: { default: "#fff7fb", paper: "#fffafd" },
-    text: { primary: "#75394d", secondary: "#807176" },
+    primary: { main: "#faeff0", dark: "#eadbdd", contrastText: "#2f222e" },
+    secondary: { main: "#fef3f4", contrastText: "#2f222e" },
+    background: { default: "#f9f9f9", paper: "#ffffff" },
+    text: { primary: "#2f222e", secondary: "#827b7b" },
     success: { main: "#6f8a78" },
-    error: { main: "#a66f73" },
+    warning: { main: "#d6a72c", contrastText: "#4f3c0d" },
+    error: { main: "#ad6875" },
   },
-  shape: { borderRadius: 14 },
+  shape: { borderRadius: 4 },
   typography: {
-    fontFamily: 'Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-    h1: { fontFamily: '"Iowan Old Style", "Palatino Linotype", Georgia, serif', fontWeight: 400, fontSize: "clamp(2.35rem, 5vw, 4.75rem)", letterSpacing: "-.045em", lineHeight: 1.04 },
-    h4: { fontFamily: '"Iowan Old Style", "Palatino Linotype", Georgia, serif' },
-    h5: { fontFamily: '"Iowan Old Style", "Palatino Linotype", Georgia, serif' },
+    fontFamily: "var(--font-sans)",
+    h1: { fontFamily: "var(--font-serif)", fontWeight: 400, fontSize: "clamp(2.35rem, 5vw, 4.75rem)", letterSpacing: "-.045em", lineHeight: 1.04 },
+    h4: { fontFamily: "var(--font-serif)" },
+    h5: { fontFamily: "var(--font-serif)" },
     h6: { fontWeight: 500 },
     button: { textTransform: "none", fontWeight: 600, letterSpacing: ".01em" },
   },
   components: {
-    MuiButton: { styleOverrides: { root: { borderRadius: 11, boxShadow: "none", paddingInline: 18 }, contained: { boxShadow: "0 10px 24px rgba(142,86,113,.18)" } } },
-    MuiIconButton: { styleOverrides: { root: { borderRadius: 11 } } },
+    MuiButton: { styleOverrides: { root: { borderRadius: 3, boxShadow: "none", paddingInline: 18 }, contained: { boxShadow: "0 10px 24px rgba(83,65,71,.1)" } } },
+    MuiIconButton: { styleOverrides: { root: { borderRadius: 3 } } },
     MuiPaper: { styleOverrides: { root: { backgroundImage: "none" } } },
-    MuiChip: { styleOverrides: { root: { backgroundColor: "#f7e5ee", color: "#815369" } } },
-    MuiToggleButton: { styleOverrides: { root: { textTransform: "none", borderColor: "#ead3df", color: "#8b6275", paddingInline: 18, "&.Mui-selected": { backgroundColor: "#f6dce8", color: "#75394d" } } } },
+    MuiChip: { styleOverrides: { root: { backgroundColor: "#fef3f4", color: "#827b7b" } } },
+    MuiToggleButton: { styleOverrides: { root: { textTransform: "none", borderColor: "#eeeded", color: "#827b7b", paddingInline: 18, "&.Mui-selected": { backgroundColor: "#faeff0", color: "#2f222e" } } } },
   },
 });
 
@@ -63,6 +64,37 @@ function AppContent() {
 
   useEffect(() => setLeaving(false), [path]);
 
+  useEffect(() => {
+    const burst = (event: MouseEvent) => {
+      const target = event.target instanceof Element ? event.target.closest(".MuiButton-containedPrimary") : null;
+      if (!target || target.hasAttribute("disabled")) return;
+
+      const rect = target.getBoundingClientRect();
+      const particles = document.createElement("span");
+      particles.className = "cta-particle-burst";
+      particles.setAttribute("aria-hidden", "true");
+      particles.style.left = `${event.clientX || rect.left + rect.width / 2}px`;
+      particles.style.top = `${event.clientY || rect.top + rect.height / 2}px`;
+
+      Array.from({ length: 24 }, (_, index) => {
+        const particle = document.createElement("i");
+        const angle = (index / 24) * Math.PI * 2;
+        const distance = 55 + (index % 6) * 11;
+        particle.style.setProperty("--particle-x", `${Math.cos(angle) * distance}px`);
+        particle.style.setProperty("--particle-y", `${Math.sin(angle) * distance}px`);
+        particle.style.setProperty("--particle-size", `${4.5 + (index % 4) * 1.5}px`);
+        particle.style.setProperty("--particle-delay", `${(index % 5) * 14}ms`);
+        particles.appendChild(particle);
+      });
+
+      document.body.appendChild(particles);
+      window.setTimeout(() => particles.remove(), 1250);
+    };
+
+    document.addEventListener("click", burst);
+    return () => document.removeEventListener("click", burst);
+  }, []);
+
   if (!hydrated) return <Box className="loading-screen"><Box className="loading-orb" /><Typography>atelier an</Typography></Box>;
 
   return (
@@ -86,7 +118,6 @@ function RouteView({ path, navigate, t }: { path: string; navigate: (path: strin
   if (path.startsWith("/edit-outfit/")) return <OutfitEditorPage id={decodeURIComponent(path.split("/").pop() ?? "")} navigate={navigate} />;
   if (path === "/view-ootd") return <OotdPage navigate={navigate} />;
   if (path === "/add-ootd") return <OotdEditorPage navigate={navigate} />;
-  if (path.startsWith("/edit-ootd/")) return <OotdEditorPage id={decodeURIComponent(path.split("/").pop() ?? "")} navigate={navigate} />;
   if (path === "/tags") return <TagsPage />;
   return <Paper className="empty-state route-empty"><Typography variant="h4">{t("routeNotFound")}</Typography><Button onClick={() => navigate("/")}>{t("backHome")}</Button></Paper>;
 }

@@ -7,7 +7,6 @@ import {
 import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import OutfitGrid from "@/components/OutfitGrid";
 import { useWardrobe } from "@/context/WardrobeContext";
 import type { Language, OOTD } from "@/lib/types";
@@ -50,7 +49,7 @@ export default function CalendarPage({ navigate }: { navigate: (path: string) =>
     if (!outfit) return null;
     const lookItems = outfit.itemIds.map((id) => itemMap.get(id)).filter(Boolean) as typeof items;
     return (
-      <Box className={compact ? "calendar-look compact" : "calendar-look"} onClick={() => navigate(`/edit-ootd/${entry.id}`)}>
+      <Box className={compact ? "calendar-look compact" : "calendar-look"}>
         <OutfitGrid items={lookItems} layout={outfit.layout} />
         {!compact && <Typography variant="caption" className="calendar-look-name">{outfit.name}</Typography>}
       </Box>
@@ -144,7 +143,6 @@ export default function CalendarPage({ navigate }: { navigate: (path: string) =>
                   <OutfitGrid items={lookItems} layout={outfit.layout} />
                   <Box className="task-copy"><Typography variant="h6">{outfit.name}</Typography><Typography variant="body2" color="text.secondary">{entry.note || `${outfit.itemIds.length} ${t("pieces")}`}</Typography></Box>
                   <Chip size="small" label={entry.date} />
-                  <IconButton aria-label={t("edit")} onClick={() => navigate(`/edit-ootd/${entry.id}`)}><EditOutlinedIcon /></IconButton>
                 </Paper>
               );
             })}

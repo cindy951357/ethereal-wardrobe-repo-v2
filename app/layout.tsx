@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
+import { Noto_Sans_TC } from "next/font/google";
 import "./globals.css";
+
+const notoSansTC = Noto_Sans_TC({
+  variable: "--font-noto-tc",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: false,
+});
 
 export const metadata: Metadata = {
   title: "Ethereal Wardrobe",
@@ -9,7 +17,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-Hant">
-      <body>{children}</body>
+      <body className={notoSansTC.variable}>{children}</body>
     </html>
   );
 }

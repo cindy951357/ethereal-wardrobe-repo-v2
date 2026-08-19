@@ -58,27 +58,27 @@ export default function Header({ path, navigate }: { path: string; navigate: (pa
         </Toolbar>
       </AppBar>
 
-      <Menu anchorEl={languageAnchor} open={Boolean(languageAnchor)} onClose={() => setLanguageAnchor(null)} PaperProps={{ sx: { borderRadius: 3, mt: 1, minWidth: 150 } }}>
+      <Menu anchorEl={languageAnchor} open={Boolean(languageAnchor)} onClose={() => setLanguageAnchor(null)} PaperProps={{ sx: { borderRadius: 1, mt: 1, minWidth: 150 } }}>
         {(Object.keys(languageLabels) as Language[]).map((code) => (
           <MenuItem selected={code === language} key={code} onClick={() => { setLanguage(code); setLanguageAnchor(null); }}>{languageLabels[code]}</MenuItem>
         ))}
       </Menu>
 
-      <Drawer open={drawer} onClose={() => setDrawer(false)} PaperProps={{ sx: { width: 294, bgcolor: "#fff7fb", p: 2 } }}>
+      <Drawer open={drawer} onClose={() => setDrawer(false)} PaperProps={{ sx: { width: 294, bgcolor: "#fefefe", p: 2 } }}>
         <Box className="drawer-wordmark"><span className="wordmark-mark">a.</span> atelier an</Box>
         <Typography variant="caption" sx={{ color: "text.secondary", px: 2, pb: 2 }}>{itemsCopy(language, "A quiet wardrobe studio")}</Typography>
         <List>
           {nav.map((entry) => (
-            <ListItemButton selected={isActive(entry.path)} key={entry.key} onClick={() => go(entry.path)} sx={{ borderRadius: 3, mb: .5 }}>
+            <ListItemButton selected={isActive(entry.path)} key={entry.key} onClick={() => go(entry.path)} sx={{ borderRadius: 1, mb: .5 }}>
               <ListItemIcon sx={{ minWidth: 40 }}>{entry.icon}</ListItemIcon><ListItemText primary={t(entry.key)} />
             </ListItemButton>
           ))}
         </List>
         <Divider sx={{ my: 2 }} />
-        <ListItemButton onClick={(event) => setLanguageAnchor(event.currentTarget)} sx={{ borderRadius: 3 }}>
+        <ListItemButton onClick={(event) => setLanguageAnchor(event.currentTarget)} sx={{ borderRadius: 1 }}>
           <ListItemIcon sx={{ minWidth: 40 }}><PublicRoundedIcon /></ListItemIcon><ListItemText primary={t("language")} secondary={languageLabels[language]} />
         </ListItemButton>
-        <ListItemButton onClick={() => setResetOpen(true)} sx={{ borderRadius: 3 }}>
+        <ListItemButton onClick={() => setResetOpen(true)} sx={{ borderRadius: 1 }}>
           <ListItemIcon sx={{ minWidth: 40 }}><RestartAltRoundedIcon /></ListItemIcon><ListItemText primary={t("reset")} />
         </ListItemButton>
         <Box sx={{ flex: 1 }} />

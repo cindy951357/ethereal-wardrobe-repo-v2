@@ -107,8 +107,8 @@ export function OutfitEditorPage({ id, navigate }: { id?: string; navigate: (pat
           </Box>
         </Box>
       </Box>
-      <Dialog open={errorOpen} onClose={() => setErrorOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: 4 } }}><DialogTitle>{t("invalidOutfit")}</DialogTitle><DialogContent><DialogContentText>{t("invalidOutfitBody")}</DialogContentText></DialogContent><DialogActions><Button variant="contained" onClick={() => setErrorOpen(false)}>{t("confirm")}</Button></DialogActions></Dialog>
-      <Dialog open={requiredOpen} onClose={() => setRequiredOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: 4 } }}><DialogTitle>{t("required")}</DialogTitle><DialogContent><DialogContentText>{t("outfitName")}</DialogContentText></DialogContent><DialogActions><Button onClick={() => setRequiredOpen(false)}>{t("confirm")}</Button></DialogActions></Dialog>
+      <Dialog open={errorOpen} onClose={() => setErrorOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: 1 } }}><DialogTitle>{t("invalidOutfit")}</DialogTitle><DialogContent><DialogContentText>{t("invalidOutfitBody")}</DialogContentText></DialogContent><DialogActions><Button variant="contained" onClick={() => setErrorOpen(false)}>{t("confirm")}</Button></DialogActions></Dialog>
+      <Dialog open={requiredOpen} onClose={() => setRequiredOpen(false)} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: 1 } }}><DialogTitle>{t("required")}</DialogTitle><DialogContent><DialogContentText>{t("outfitName")}</DialogContentText></DialogContent><DialogActions><Button onClick={() => setRequiredOpen(false)}>{t("confirm")}</Button></DialogActions></Dialog>
     </Box>
   );
 }

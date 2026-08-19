@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Box, Button, Card, CardContent, Chip, IconButton, Paper, Stack, TextField, Typography } from "@mui/material";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import OutfitGrid from "@/components/OutfitGrid";
@@ -35,7 +34,7 @@ export function OotdPage({ navigate }: { navigate: (path: string) => void }) {
               <OutfitGrid items={lookItems} layout={outfit.layout} />
               <Box className="ootd-list-copy"><Typography variant="h5">{outfit.name}</Typography><Typography color="text.secondary" variant="body2">{entry.note || `${outfit.itemIds.length} ${t("pieces")}`}</Typography></Box>
               <Chip size="small" label={entry.date} />
-              <Stack direction="row"><IconButton aria-label={t("edit")} onClick={() => navigate(`/edit-ootd/${entry.id}`)}><EditOutlinedIcon /></IconButton><IconButton aria-label={t("delete")} onClick={() => setDeleteId(entry.id)}><DeleteOutlineRoundedIcon /></IconButton></Stack>
+              <IconButton aria-label={t("delete")} onClick={() => setDeleteId(entry.id)}><DeleteOutlineRoundedIcon /></IconButton>
             </Paper>
           );
         })}
@@ -45,31 +44,28 @@ export function OotdPage({ navigate }: { navigate: (path: string) => void }) {
   );
 }
 
-export function OotdEditorPage({ id, navigate }: { id?: string; navigate: (path: string) => void }) {
+export function OotdEditorPage({ navigate }: { navigate: (path: string) => void }) {
   const { ootds, outfits, items, upsertOotd, notify, t } = useWardrobe();
-  const existing = id ? ootds.find((entry) => entry.id === id) : undefined;
-  const [outfitId, setOutfitId] = useState(existing?.outfitId ?? outfits[0]?.id ?? "");
-  const [date, setDate] = useState(existing?.date ?? todayKey());
-  const [note, setNote] = useState(existing?.note ?? "");
+  const [outfitId, setOutfitId] = useState(outfits[0]?.id ?? "");
+  const [date, setDate] = useState(todayKey());
+  const [note, setNote] = useState("");
   const [replaceOpen, setReplaceOpen] = useState(false);
   const [requiredOpen, setRequiredOpen] = useState(false);
 
   const commit = () => {
-    upsertOotd({ id: existing?.id ?? `ootd-${Date.now()}`, outfitId, date, note: note.trim() });
-    notify(existing ? t("updated") : t("ootdSaved"));
+    upsertOotd({ id: `ootd-${Date.now()}`, outfitId, date, note: note.trim() });
+    notify(t("ootdSaved"));
     navigate("/");
   };
   const submit = () => {
     if (!outfitId || !date) { setRequiredOpen(true); return; }
-    const conflict = ootds.some((entry) => entry.date === date && entry.id !== existing?.id);
+    const conflict = ootds.some((entry) => entry.date === date);
     if (conflict) { setReplaceOpen(true); return; }
     commit();
   };
-  if (id && !existing) return <Paper className="empty-state"><Typography variant="h4">{t("routeNotFound")}</Typography><Button onClick={() => navigate("/")}>{t("backHome")}</Button></Paper>;
-
   return (
     <Box className="page-shell">
-      <Box className="page-heading"><Box><Typography className="eyebrow">CALENDAR / OOTD</Typography><Typography variant="h1">{existing ? t("editOotd") : t("planOotd")}</Typography><Typography className="page-subtitle" color="text.secondary">Choose a look, then give it a day.</Typography></Box><Button variant="contained" onClick={submit}>{t("saveOotd")}</Button></Box>
+      <Box className="page-heading"><Box><Typography className="eyebrow">CALENDAR / OOTD</Typography><Typography variant="h1">{t("planOotd")}</Typography><Typography className="page-subtitle" color="text.secondary">Choose a look, then give it a day.</Typography></Box><Button variant="contained" onClick={submit}>{t("saveOotd")}</Button></Box>
       <Paper className="ootd-editor-card" elevation={0}>
         <Stack className="ootd-form" spacing={2.5}>
           <TextField type="date" label={t("date")} value={date} onChange={(event) => setDate(event.target.value)} InputLabelProps={{ shrink: true }} />

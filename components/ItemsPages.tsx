@@ -89,7 +89,7 @@ export function ItemsPage({ navigate }: { navigate: (path: string) => void }) {
         <Paper className="empty-state" elevation={0}><Typography variant="h5">{t("noResults")}</Typography><Button onClick={() => { setCategoryFilter(""); setTagFilter(""); }}>{t("clearFilters")}</Button></Paper>
       )}
 
-      <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)} PaperProps={{ sx: { borderRadius: 3, minWidth: 190 } }}>
+      <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)} PaperProps={{ sx: { borderRadius: 1, minWidth: 190 } }}>
         <MenuItem onClick={openTagPicker}><SellOutlinedIcon fontSize="small" sx={{ mr: 1.5 }} />{t("addStyleTag")}</MenuItem>
         <MenuItem onClick={() => { setMenuAnchor(null); navigate(`/edit-item/${activeItemId}`); }}><EditOutlinedIcon fontSize="small" sx={{ mr: 1.5 }} />{t("edit")}</MenuItem>
         <MenuItem onClick={() => { setMenuAnchor(null); setDeleteId(activeItemId); }} sx={{ color: "error.main" }}><DeleteOutlineRoundedIcon fontSize="small" sx={{ mr: 1.5 }} />{t("delete")}</MenuItem>
@@ -197,7 +197,7 @@ export function ItemEditorPage({ id, navigate }: { id?: string; navigate: (path:
           <Stack direction="row" spacing={1.5} justifyContent="flex-end"><Button color="inherit" onClick={() => navigate("/view-items")}>{t("cancel")}</Button><Button variant="contained" onClick={submit}>{t("saveItem")}</Button></Stack>
         </Stack>
       </Paper>
-      <Dialog open={Boolean(error)} onClose={() => setError("")} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: 4 } }}><DialogTitle>{t("required")}</DialogTitle><DialogContent><DialogContentText>{error}</DialogContentText></DialogContent><DialogActions><Button onClick={() => setError("")}>{t("confirm")}</Button></DialogActions></Dialog>
+      <Dialog open={Boolean(error)} onClose={() => setError("")} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: 1 } }}><DialogTitle>{t("required")}</DialogTitle><DialogContent><DialogContentText>{error}</DialogContentText></DialogContent><DialogActions><Button onClick={() => setError("")}>{t("confirm")}</Button></DialogActions></Dialog>
     </Box>
   );
 }

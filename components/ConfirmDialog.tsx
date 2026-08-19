@@ -13,7 +13,7 @@ export default function ConfirmDialog({
   onClose: () => void;
 }) {
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: 5, p: 1, bgcolor: "rgba(255,255,255,.96)" } }}>
+    <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: 1, p: 1, bgcolor: "rgba(255,255,255,.96)" } }}>
       <DialogTitle sx={{ fontFamily: "var(--font-serif)", fontSize: "1.55rem" }}>{title}</DialogTitle>
       <DialogContent><DialogContentText>{body}</DialogContentText></DialogContent>
       <DialogActions sx={{ px: 3, pb: 2.5 }}>
