@@ -125,6 +125,9 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
 .filter-bar:hover { background-position: 100% 0; box-shadow: 0 14px 40px rgba(47,34,46,.07); }
 .filter-bar.compact { margin-bottom: 20px; padding: 0; border: 0; background: transparent; box-shadow: none; }
 .filter-label { display: flex; align-items: center; gap: 8px; padding-inline: 8px 14px; color: var(--muted); }
+.tag-filter-group { display: grid; gap: 8px; min-width: 180px; flex: 1; }
+.selected-tags-list { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; height: 58px; overflow-x: hidden; overflow-y: auto; padding: 2px 4px 2px 0; box-sizing: border-box; scrollbar-gutter: stable; }
+.selected-tags-list .MuiChip-root { flex: 0 0 auto; max-width: 100%; }
 
 .items-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
 .item-card { position: relative; overflow: hidden !important; border: 1px solid var(--line); border-radius: 4px !important; background: var(--paper) !important; box-shadow: var(--shadow) !important; transition: transform .32s cubic-bezier(.2,.8,.2,1), border-color .3s ease, box-shadow .32s ease; }

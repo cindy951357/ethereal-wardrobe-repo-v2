@@ -6,7 +6,6 @@ import { createSeedState } from "@/data/seed";
 import { translate } from "@/lib/i18n";
 import type { Item, Language, OOTD, Outfit, StyleTag, WardrobeState } from "@/lib/types";
 
-const STORAGE_KEY = "ethereal-wardrobe-state-v1";
 const LANGUAGE_KEY = "ethereal-wardrobe-language";
 
 type WardrobeContextValue = WardrobeState & {
@@ -41,21 +40,12 @@ export function WardrobeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const stored = window.localStorage.getItem(STORAGE_KEY);
       const storedLanguage = window.localStorage.getItem(LANGUAGE_KEY);
-      if (stored) setState(JSON.parse(stored) as WardrobeState);
       if (isLanguage(storedLanguage)) setLanguageState(storedLanguage);
-    } catch {
-      setState(createSeedState());
     } finally {
       setHydrated(true);
     }
   }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }, [state, hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;

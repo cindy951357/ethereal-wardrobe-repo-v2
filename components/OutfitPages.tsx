@@ -53,11 +53,11 @@ export function OutfitEditorPage({ id, navigate }: { id?: string; navigate: (pat
   const [layout, setLayout] = useState<OutfitLayout>(existing?.layout ?? 4);
   const [selectedIds, setSelectedIds] = useState<string[]>(existing?.itemIds ?? []);
   const [categoryFilter, setCategoryFilter] = useState("");
-  const [tagFilter, setTagFilter] = useState("");
+  const [tagFilters, setTagFilters] = useState<string[]>([]);
   const [errorOpen, setErrorOpen] = useState(false);
   const [requiredOpen, setRequiredOpen] = useState(false);
 
-  const filtered = items.filter((item) => (!categoryFilter || item.categoryId === categoryFilter) && (!tagFilter || item.tagIds.includes(tagFilter)));
+  const filtered = items.filter((item) => (!categoryFilter || item.categoryId === categoryFilter) && (!tagFilters.length || tagFilters.some((tagId) => item.tagIds.includes(tagId))));
   const selectedItems = selectedIds.map((itemId) => items.find((item) => item.id === itemId)).filter(Boolean) as typeof items;
   const toggle = (itemId: string) => {
     if (selectedIds.includes(itemId)) { setSelectedIds((current) => current.filter((idValue) => idValue !== itemId)); return; }
@@ -92,7 +92,7 @@ export function OutfitEditorPage({ id, navigate }: { id?: string; navigate: (pat
           <Stack direction="row" justifyContent="space-between" alignItems="center"><Typography variant="body2">{selectedIds.length} {t("selected")}</Typography>{validCount && <Chip size="small" icon={<CheckRoundedIcon />} label="Ready" color="success" />}</Stack>
         </Paper>
         <Box className="outfit-picker-panel">
-          <FilterBar compact category={categoryFilter} tag={tagFilter} onCategory={setCategoryFilter} onTag={setTagFilter} />
+          <FilterBar compact category={categoryFilter} selectedTags={tagFilters} onCategory={setCategoryFilter} onTags={setTagFilters} />
           <Box className="outfit-item-picker">
             {filtered.map((item) => {
               const selected = selectedIds.includes(item.id);

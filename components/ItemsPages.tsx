@@ -24,14 +24,14 @@ import type { Item } from "@/lib/types";
 export function ItemsPage({ navigate }: { navigate: (path: string) => void }) {
   const { items, tags, categories, addTag, applyTag, deleteItem, notify, t } = useWardrobe();
   const [categoryFilter, setCategoryFilter] = useState("");
-  const [tagFilter, setTagFilter] = useState("");
+  const [tagFilters, setTagFilters] = useState<string[]>([]);
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   const [activeItemId, setActiveItemId] = useState("");
   const [tagAnchor, setTagAnchor] = useState<HTMLElement | null>(null);
   const [query, setQuery] = useState("");
   const [deleteId, setDeleteId] = useState("");
 
-  const filtered = items.filter((item) => (!categoryFilter || item.categoryId === categoryFilter) && (!tagFilter || item.tagIds.includes(tagFilter)));
+  const filtered = items.filter((item) => (!categoryFilter || item.categoryId === categoryFilter) && (!tagFilters.length || tagFilters.some((tagId) => item.tagIds.includes(tagId))));
   const activeItem = items.find((item) => item.id === activeItemId);
   const normalizedQuery = query.trim().toLocaleLowerCase();
   const matchingTags = tags.filter((tag) => !normalizedQuery || tag.name.toLocaleLowerCase().includes(normalizedQuery));
@@ -67,7 +67,7 @@ export function ItemsPage({ navigate }: { navigate: (path: string) => void }) {
         <Button startIcon={<AddRoundedIcon />} variant="contained" onClick={() => navigate("/add-item")}>{t("addItem")}</Button>
       </Box>
 
-      <FilterBar category={categoryFilter} tag={tagFilter} onCategory={setCategoryFilter} onTag={setTagFilter} />
+      <FilterBar category={categoryFilter} selectedTags={tagFilters} onCategory={setCategoryFilter} onTags={setTagFilters} />
 
       {filtered.length ? (
         <Box className="items-grid">
@@ -86,7 +86,7 @@ export function ItemsPage({ navigate }: { navigate: (path: string) => void }) {
           ))}
         </Box>
       ) : (
-        <Paper className="empty-state" elevation={0}><Typography variant="h5">{t("noResults")}</Typography><Button onClick={() => { setCategoryFilter(""); setTagFilter(""); }}>{t("clearFilters")}</Button></Paper>
+        <Paper className="empty-state" elevation={0}><Typography variant="h5">{t("noResults")}</Typography><Button onClick={() => { setCategoryFilter(""); setTagFilters([]); }}>{t("clearFilters")}</Button></Paper>
       )}
 
       <Menu anchorEl={menuAnchor} open={Boolean(menuAnchor)} onClose={() => setMenuAnchor(null)} PaperProps={{ sx: { borderRadius: 1, minWidth: 190 } }}>
