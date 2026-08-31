@@ -8,6 +8,7 @@ import ChevronLeftRoundedIcon from "@mui/icons-material/ChevronLeftRounded";
 import ChevronRightRoundedIcon from "@mui/icons-material/ChevronRightRounded";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import OutfitGrid from "@/components/OutfitGrid";
+import WatercolorMist from "@/components/WatercolorMist";
 import { useWardrobe } from "@/context/WardrobeContext";
 import type { Language, OOTD } from "@/lib/types";
 
@@ -68,6 +69,7 @@ export default function CalendarPage({ navigate }: { navigate: (path: string) =>
       </Box>
 
       <Paper className="calendar-card" elevation={0}>
+        <WatercolorMist />
         <Stack className="calendar-controls" direction={{ xs: "column", md: "row" }} spacing={2} alignItems={{ md: "center" }}>
           <ToggleButtonGroup exclusive value={mode} onChange={(_, next: Mode | null) => next && setMode(next)} size="small" aria-label="calendar view">
             {(["month", "week", "day", "task"] as Mode[]).map((entry) => <ToggleButton key={entry} value={entry}>{t(entry)}</ToggleButton>)}
