@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { WardrobeProvider } from "@/context/WardrobeContext";
 import { Noto_Sans_TC } from "next/font/google";
 import "./globals.css";
 
@@ -17,7 +18,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-Hant">
-      <body className={notoSansTC.variable}>{children}</body>
+      <body className={notoSansTC.variable}>
+        <WardrobeProvider>
+          {children}
+        </WardrobeProvider>
+      </body>
     </html>
   );
 }

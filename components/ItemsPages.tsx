@@ -127,7 +127,10 @@ export function ItemsPage({ navigate }: { navigate: (path: string) => void }) {
   );
 }
 
-type UploadPreview = { name: string; dataUrl: string };
+type UploadPreview = {
+  name: string;
+  imageUrl: string;
+};
 
 export function ItemEditorPage({ id, navigate }: { id?: string; navigate: (path: string) => void }) {
   const { items, categories, tags, addItems, updateItem, notify, t } = useWardrobe();
@@ -139,27 +142,48 @@ export function ItemEditorPage({ id, navigate }: { id?: string; navigate: (path:
   const [error, setError] = useState("");
 
   const title = existing ? t("edit") : t("addItem");
-  const handleFiles = async (event: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(event.target.files ?? []).filter((file) => file.type.startsWith("image/"));
-    const previews = await Promise.all(files.map(async (file) => ({ name: file.name.replace(/\.[^.]+$/, ""), dataUrl: await fileToDataUrl(file) })));
-    setUploads((current) => existing ? previews.slice(0, 1) : [...current, ...previews]);
-    event.target.value = "";
-  };
+  const handleFiles = (event: ChangeEvent<HTMLInputElement>) => {
+  const files = Array.from(event.target.files ?? [])
+    .filter((file) => file.type.startsWith("image/"));
+
+  const previews = files.map((file) => ({
+    name: file.name.replace(/\.[^.]+$/, ""),
+    imageUrl: URL.createObjectURL(file),
+  }));
+
+  setUploads((current) => {
+    if (!existing) return [...current, ...previews];
+
+    current.forEach((upload) => URL.revokeObjectURL(upload.imageUrl));
+    previews.slice(1).forEach((upload) => URL.revokeObjectURL(upload.imageUrl));
+    return previews.slice(0, 1);
+  });
+
+  event.target.value = "";
+};
 
   const submit = () => {
     if (existing) {
       if (!name.trim() || !categoryId) { setError(t("required")); return; }
       const updated: Item = {
         ...existing, name: name.trim(), categoryId, tagIds,
-        ...(uploads[0] ? { image: uploads[0].dataUrl, sprite: undefined } : {}),
+        ...(uploads[0] ? { image: uploads[0].imageUrl, sprite: undefined } : {}),
       };
       updateItem(updated); notify(t("updated")); navigate("/view-items"); return;
     }
     if (!uploads.length) { setError(t("chooseAtLeastOne")); return; }
     const stamp = Date.now();
-    addItems(uploads.map((upload, index) => ({ id: `item-${stamp}-${index}`, name: upload.name || `${t("items")} ${index + 1}`, categoryId, tagIds, image: upload.dataUrl })));
+    addItems(uploads.map((upload, index) => ({ id: `item-${stamp}-${index}`, name: upload.name || `${t("items")} ${index + 1}`, categoryId, tagIds, image: upload.imageUrl })));
     notify(t("itemsSaved"));
     navigate("/view-items");
+  };
+
+  const removeUpload = (index: number) => {
+    setUploads((current) => {
+      const removed = current[index];
+      if (removed) URL.revokeObjectURL(removed.imageUrl);
+      return current.filter((_, entryIndex) => entryIndex !== index);
+    });
   };
 
   if (id && !existing) return <NotFound navigate={navigate} />;
@@ -174,8 +198,8 @@ export function ItemEditorPage({ id, navigate }: { id?: string; navigate: (path:
           <Stack className="upload-preview-grid">
             {uploads.map((upload, index) => (
               <Box className="upload-preview" key={`${upload.name}-${index}`}>
-                <Box component="img" src={upload.dataUrl} alt={upload.name} />
-                <IconButton size="small" onClick={() => setUploads((current) => current.filter((_, entryIndex) => entryIndex !== index))}><CloseRoundedIcon fontSize="small" /></IconButton>
+                <Box component="img" src={upload.imageUrl} alt={upload.name} />
+                <IconButton size="small" onClick={() => removeUpload(index)}><CloseRoundedIcon fontSize="small" /></IconButton>
               </Box>
             ))}
           </Stack>
@@ -200,15 +224,6 @@ export function ItemEditorPage({ id, navigate }: { id?: string; navigate: (path:
       <Dialog open={Boolean(error)} onClose={() => setError("")} maxWidth="xs" fullWidth PaperProps={{ sx: { borderRadius: 1 } }}><DialogTitle>{t("required")}</DialogTitle><DialogContent><DialogContentText>{error}</DialogContentText></DialogContent><DialogActions><Button onClick={() => setError("")}>{t("confirm")}</Button></DialogActions></Dialog>
     </Box>
   );
-}
-
-function fileToDataUrl(file: File) {
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
 }
 
 function NotFound({ navigate }: { navigate: (path: string) => void }) {

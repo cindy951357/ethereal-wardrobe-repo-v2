@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Box, Button, CssBaseline, Paper, ThemeProvider, Typography, createTheme } from "@mui/material";
-import { WardrobeProvider, useWardrobe } from "@/context/WardrobeContext";
+import { useWardrobe } from "@/context/WardrobeContext";
 import Header from "@/components/Header";
 import CalendarPage from "@/components/CalendarPage";
 import { ItemEditorPage, ItemsPage } from "@/components/ItemsPages";
@@ -44,7 +44,7 @@ export default function WardrobeApp() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <WardrobeProvider><AppContent /></WardrobeProvider>
+      <AppContent />
     </ThemeProvider>
   );
 }
